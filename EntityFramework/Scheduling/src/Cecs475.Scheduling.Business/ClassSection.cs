@@ -20,9 +20,9 @@ namespace Cecs475.Scheduling.Model {
 	/// </summary>
 	public class ClassSection {
 		public int Id { get; set; }
-		public CatalogCourse CatalogCourse { get; set; }
-		public Instructor Instructor { get; set; }
-		public SemesterTerm Semester { get; set; }
+		public required CatalogCourse CatalogCourse { get; set; }
+		public required Instructor Instructor { get; set; }
+		public required SemesterTerm Semester { get; set; }
 
 		public int SectionNumber { get; set; }
 		public DaysOfWeek MeetingDays { get; set; }	

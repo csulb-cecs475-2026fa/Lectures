@@ -14,8 +14,8 @@ namespace Cecs475.Scheduling.Model {
 	}
 	public class Student {
 		public int Id { get; set; }
-		public string LastName { get; set; }
-		public string FirstName { get; set; }
+		public required string LastName { get; set; }
+		public required string FirstName { get; set; }
 		public ICollection<CourseGrade> Transcript { get; set; } = new List<CourseGrade>();
 		public ICollection<ClassSection> EnrolledClasses { get; set; } = new List<ClassSection>();
 

@@ -10,8 +10,8 @@ namespace Cecs475.Scheduling.Model {
 	}
 	public class CourseGrade {
 		public int Id { get; set; }
-		public Student StudentOfRecord { get; set; }
-		public ClassSection CourseSection { get; set; }
+		public required Student StudentOfRecord { get; set; }
+		public required ClassSection CourseSection { get; set; }
 		public GradeTypes GradeEarned { get; set; }
 
 		public override string ToString() {

@@ -23,7 +23,7 @@ namespace Cecs475.Scheduling.Model {
 
 		[MaxLength(50)]
 		[Required]
-		public string Name { get; set; }
+		public required string Name { get; set; }
 		[Required]
 		public DateTime StartDate { get; set; }
 		[Required]

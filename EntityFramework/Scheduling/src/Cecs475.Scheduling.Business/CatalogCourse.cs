@@ -14,8 +14,8 @@ namespace Cecs475.Scheduling.Model {
 		// in the DbContext class.
 
 		public int Id { get; set; }
-		public string DepartmentName { get; set; }
-		public string CourseNumber { get; set; }
+		public required string DepartmentName { get; set; }
+		public required string CourseNumber { get; set; }
 
 		public ICollection<CatalogCourse> Prerequisites { get; set; } = new List<CatalogCourse>();
 
