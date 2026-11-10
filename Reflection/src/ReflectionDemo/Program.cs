@@ -145,6 +145,18 @@ namespace Cecs475.TypeDemo {
 				Console.WriteLine(string.Join(", ", letsPlay.GetPossibleMoves().Select(view.MoveToString)));
 			}
 		}
+
+		/* This is how a "plugin architecture" works.
+		 * The application code uses interfaces to define the functionality it needs. Any "standard" features
+		 * are programmed through those interfaces.
+		 * At run-time, the application loads libraries from a folder on disk, and uses Reflection
+		 * to find the types that implement the interfaces it needs. Sometimes a configuration file 
+		 * like othello.json can identify the specific types to use and their metadata.
+		 * The application then constructs objects of those types and calls methods on them,
+		 * without ever knowing the actual type of the object. 
+		 * If the plugin library needs to drive the application, it can do so by calling methods on the 
+		 * interfaces that the application has provided.
+		*/
 	}
 
 
