@@ -27,7 +27,7 @@ namespace Cecs475.TypeDemo {
 			Console.WriteLine($"Assembly: {current.FullName}");
 			// the DefinedTypes property is a list of all Types defined in the assembly.
 			foreach (Type t in current.DefinedTypes) {
-				Console.WriteLine("{0} {1}", t.IsClass ? "class" : "struct", t.FullName);
+				Console.WriteLine($"{(t.IsClass ? "class" : "struct")} {t.FullName}");
 				var propertiesList = t.GetProperties();
 
 				if (propertiesList.Length > 0) {
@@ -47,6 +47,8 @@ namespace Cecs475.TypeDemo {
 				}
 			}
 
+			Console.ReadLine();
+
 			// We can get a specific Type object with typeof, or by calling .GetType() on
 			// an actual object instance.
 			Type listType = typeof(List<int>);
@@ -62,11 +64,20 @@ namespace Cecs475.TypeDemo {
 			}
 			Console.WriteLine();
 
+			Console.ReadLine();
+
+
+
+
 			// I can use a Type to make an object without "new".
 			var board = (List<int>?)Activator.CreateInstance(listType); ; // Invoke with no parameters
 
 			// Likewise, I can call a method without function-call syntax.
 			var contains = (bool?)listType.GetMethod("Contains")?.Invoke(board, [99]); // Invoke "Contains(99)" on the new List<int> object.
+			
+			Console.WriteLine($"Contains 99: {contains}");
+
+			Console.ReadLine();
 
 
 			// This gives me an idea... can we find all types that match some criteria, as in,
@@ -81,6 +92,7 @@ namespace Cecs475.TypeDemo {
 			Console.WriteLine(string.Join(",\n", collectionTypes));
 			Console.WriteLine();
 
+			Console.ReadLine();
 
 
 			// We can also use Reflection to load a library that the application didn't know existed
@@ -93,14 +105,18 @@ namespace Cecs475.TypeDemo {
 				.Where(t => iGameBoard.IsAssignableFrom(t) && t.IsClass);
 			Console.WriteLine("Found these IGameBoard types:");
 			Console.WriteLine(string.Join(",\n", gameTypes));
+			Console.ReadLine();
+
 
 			// Now construct a game of an arbitrary type....
 			IGameBoard newGame = (IGameBoard)Activator.CreateInstance(gameTypes.First())!;
 			// Call methods from IGameBoard...
 			IEnumerable<IGameMove> possible = newGame.GetPossibleMoves();
 			// and profit!
+			Console.WriteLine("Created a new game of type " + newGame.GetType().FullName);
+			Console.WriteLine("These are the possible moves:");
 			Console.WriteLine(string.Join(", ", possible.Select(m => m.ToString())));
-
+			Console.ReadLine();
 
 
 			// NEW PROBLEM: this output is ugly, because OthelloMoves objects (from the Model) don't know 
@@ -121,7 +137,7 @@ namespace Cecs475.TypeDemo {
 				viewType = viewType ?? lib.GetType(gamePlugin.consoleViewType);
 				boardType = boardType ?? lib.GetType(gamePlugin.boardType);
 			}
-			if (viewType != null && boardType != null) {
+			if (viewType is not null && boardType is not null) {
 				// Now we can use this unknown viewType to work with its corresponding board object.
 				IGameBoard letsPlay = (IGameBoard)Activator.CreateInstance(boardType)!; 
 				IConsoleView view = (IConsoleView)Activator.CreateInstance(viewType)!;
