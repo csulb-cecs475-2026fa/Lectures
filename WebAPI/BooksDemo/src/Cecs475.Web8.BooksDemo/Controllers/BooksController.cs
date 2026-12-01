@@ -8,9 +8,7 @@ using System.Net.Http;
 
 namespace Cecs475.Web.BooksDemo.Controllers {
 	[ApiController]
-	[Route("[controller]")] // All routes through this controller will start
-							// with the root of the controller class's name, 
-							// e.g. "Books".
+	[Route("/api/books")]
 	public class BooksController : ControllerBase {
 		private Dictionary<int, Book> mRepository = new Dictionary<int, Book>();
 
@@ -35,7 +33,7 @@ namespace Cecs475.Web.BooksDemo.Controllers {
 		}
 
 		// Retrieve a specific id. Books/{id}
-		[HttpGet("{id}")]
+		[HttpGet("{id:int}")]
 		public Book? GetById(int id) {
 			if (mRepository.ContainsKey(id)) {
 				return mRepository[id];
@@ -44,7 +42,7 @@ namespace Cecs475.Web.BooksDemo.Controllers {
 		}
 
 		// Retrieve all books with the given publisher. books/publisher={publisher}
-		[HttpGet("publisher={publisher}")]
+		[HttpGet("publisher={publisher:alpha}")]
 		public IEnumerable<Book> GetWithPublisher(string publisher) {
 			return mRepository.Values.Where(b => b.Publisher == publisher);
 		}

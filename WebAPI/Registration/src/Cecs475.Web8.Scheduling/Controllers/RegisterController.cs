@@ -33,7 +33,7 @@ namespace Cecs475.Scheduling.Web.Controllers {
 		[HttpPost]
 		public async Task<IActionResult> RegisterForCourse([FromBody]RegistrationDto studentCourse) {
 			// Load the student and the semester concurrently.
-			var studentTask = mContext.Students.FirstOrDefaultAsync(s => s.Id == studentCourse.StudentID);
+			var studentTask = mContext.Students.SingleOrDefaultAsync(s => s.Id == studentCourse.StudentID);
 			var semesterTask = mContext.SemesterTerms.Where(
 				t => t.Id == studentCourse.CourseSection.SemesterTermId)
 				.SingleOrDefaultAsync();

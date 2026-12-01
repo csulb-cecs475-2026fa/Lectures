@@ -41,7 +41,7 @@ namespace Cecs475.Scheduling.Web.Controllers {
 		public async Task<IActionResult> GetInstructor(int id) {
 			// SingleOrDefaultAsync is an async version of SingleOrDefault.
 			var instructor = await mContext.Instructors.SingleOrDefaultAsync(i => i.Id == id);
-			if (instructor != null) {
+			if (instructor is not null) {
 				return Ok(InstructorDto.From(instructor));
 			}
 			return NotFound();
@@ -52,7 +52,7 @@ namespace Cecs475.Scheduling.Web.Controllers {
 			var existing = await mContext.Instructors.SingleOrDefaultAsync(i => i.FirstName == instructor.FirstName
 				&& i.LastName == instructor.LastName);
 
-			if (existing != null) {
+			if (existing is not null) {
 				return Forbid();
 			}
 
@@ -66,7 +66,7 @@ namespace Cecs475.Scheduling.Web.Controllers {
 			if (records == 1) {
 				var loaded = await mContext.Instructors.SingleOrDefaultAsync(i => i.FirstName == instructor.FirstName
 					&& i.LastName == instructor.LastName);
-				return Ok(InstructorDto.From(loaded));
+				return Ok(InstructorDto.From(loaded!));
 			}
 			return BadRequest();
 		}

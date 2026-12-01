@@ -55,6 +55,7 @@ namespace Cecs475.Scheduling.Web.Controllers {
 		// Student objects.
 		public IActionResult GetStudents() {
 			var allStudents = mContext.Students.Select(StudentDto.From); // map from Student to StudentDto.
+
 			return Ok(allStudents);
 		}
 
