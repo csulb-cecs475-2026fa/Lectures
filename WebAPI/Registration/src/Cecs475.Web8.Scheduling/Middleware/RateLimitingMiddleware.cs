@@ -1,6 +1,4 @@
-﻿using System.Text.Json;
-
-namespace Cecs475.Web8.Scheduling.Middleware {
+﻿namespace Cecs475.Web8.Scheduling.Middleware {
 	public class RateLimitService {
 		// Struct used to store per-client request records
 		private struct RateLimitRecord {
@@ -69,14 +67,12 @@ namespace Cecs475.Web8.Scheduling.Middleware {
 				context.Response.Headers["X-RateLimit-Reset"] = new DateTimeOffset(result.ResetTime).ToUnixTimeSeconds().ToString();
 
 				if (!result.Allowed) {
-					context.Response.StatusCode = 429;
-					context.Response.ContentType = "application/json";
-					await context.Response.WriteAsync(
-						JsonSerializer.Serialize(new {
-							error = "Too Many Requests",
-							message = "Rate limit exceeded. Please try again later.",
-							retryAfter = (int)(result.ResetTime - DateTime.UtcNow).TotalSeconds
-						}));
+					context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+					await context.Response.WriteAsJsonAsync(new {
+						error = "Too Many Requests",
+						message = "Rate limit exceeded. Please try again later.",
+						retryAfter = Math.Max(0, (int)(result.ResetTime - DateTime.UtcNow).TotalSeconds)
+					});
 					return;
 				}
 			}

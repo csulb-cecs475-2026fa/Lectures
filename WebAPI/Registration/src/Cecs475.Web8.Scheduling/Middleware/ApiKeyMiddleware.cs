@@ -14,7 +14,7 @@ namespace Cecs475.Web8.Scheduling.Middleware {
 			// If this request maps to an endpoint that has the ApiKeyRequiredAttribute,
 			// require the X-API-KEY header.
 			var endpoint = context.GetEndpoint();
-			var requiresKey = endpoint?.Metadata.GetMetadata<Cecs475.Web8.Scheduling.ApiKeyRequiredAttribute>() is not null;
+			var requiresKey = endpoint?.Metadata.GetMetadata<ApiKeyRequiredAttribute>() is not null;
 
 			if (requiresKey) {
 				if (!context.Request.Headers.TryGetValue("X-API-KEY", out var headerValue) || string.IsNullOrWhiteSpace(headerValue)) {

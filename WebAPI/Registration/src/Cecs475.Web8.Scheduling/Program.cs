@@ -8,7 +8,7 @@ namespace Cecs475.Web8.Scheduling {
 	[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 	public class ApiKeyRequiredAttribute : Attribute { }
 
-	public class ApiKeyHeaderFilter : IOperationFilter {
+	public class ApiKeyHeaderFilter : IOperationFilter {	
 		public void Apply(OpenApiOperation operation, OperationFilterContext context) {
 			// Check if the Controller OR the specific Action has the [ApiKeyRequired] attribute
 			var hasAttribute = context.MethodInfo.DeclaringType.GetCustomAttributes(true).OfType<ApiKeyRequiredAttribute>().Any() ||

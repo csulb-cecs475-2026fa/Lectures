@@ -30,6 +30,9 @@ namespace Cecs475.Scheduling.Web.Controllers {
 
 		[HttpGet]
 		public async Task<IActionResult> GetInstructors() {
+			Console.WriteLine($"Handling {Request.Method} {Request.Path}");
+
+
 			// Normally, calling Select on a DbSet will translate to a blocking (non-async) operation.
 			// Instead, we use ToListAsync and await the result to perform a non-blocking call to the database.
 			// Once we have the full results, we map them to DTOs and return.
